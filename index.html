@@ -1,8 +1,412 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>家計簿</title><meta name="theme-color" content="#68483F"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#243b35;font:16px system-ui,sans-serif}main{max-width:560px;margin:auto;padding:18px 16px 110px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}h1{font-size:23px;margin:0}h2{font-size:17px}button,input,select{font:inherit}button{border:0;border-radius:12px;padding:12px;background:#e3eee9;color:#24483d;cursor:pointer}button.primary{background:#286b57;color:white;font-weight:bold}input,select{width:100%;padding:12px;border:1px solid #cddbd5;border-radius:10px;background:white;color:inherit}input[type=month]{width:160px}.card{background:white;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 2px 12px #203c3010}.hero{text-align:center;background:#245e4d;color:white}.hero small{color:#dcece5}.big{font-size:36px;font-weight:750;margin:8px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:#64766e;font-size:13px}.hero .muted{color:#dcece5}.bar{height:8px;background:#e4ebe7;border-radius:9px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:#5ba58b;border-radius:9px}.bad{color:#b42338}.bar i.over{background:#d45b65}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;padding:8px 8px max(8px,env(safe-area-inset-bottom));border-top:1px solid #dce5df}nav button{flex:1;max-width:140px;background:white;font-size:13px}nav button.active{background:#e0eee7;font-weight:bold}.add{width:100%;margin:8px 0}label{display:block;margin:14px 0 5px;font-size:14px;font-weight:bold}dialog{width:min(94%,440px);border:0;border-radius:20px;padding:22px;color:inherit}dialog::backdrop{background:#152e2866}.actions{display:flex;gap:8px;margin-top:20px}.actions button{flex:1}.line{padding:12px 0;border-bottom:1px solid #e9eeeb}.line:last-child{border:0}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button.selected{background:#286b57;color:white}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:10px 3px;border-bottom:1px solid #e5ece8}td:first-child,th:first-child{text-align:left}.notice{font-size:12px;color:#80552c} .danger{color:#a52b38} .empty{text-align:center;padding:20px;color:#64766e} 
 :root{color-scheme:light}body{background:#faf5f1;color:#49332e}main{padding-top:26px}header{margin-bottom:24px}h1{font-size:26px;letter-spacing:.08em}header h1:after{content:'MONTHLY BUDGET';display:block;font-size:10px;letter-spacing:.17em;color:#85675f;font-weight:500;margin-top:5px}h2{letter-spacing:.04em}button{background:#f3e4e7;color:#65483f;border-radius:11px}button.primary{background:#e6b8c2;color:#49332e}button:disabled{opacity:.4}input,select{border-color:#dfcac3;background:#fffdfb}input[type=month]{width:145px}.card{border:1px solid #eee2dc;box-shadow:0 4px 16px #68483f08;border-radius:17px;padding:19px;margin:13px 0}.hero{background:#68483f;color:white;text-align:left;border:0;padding:24px}.hero small,.hero .muted{color:#f3ddd5}.big{font-variant-numeric:tabular-nums;letter-spacing:.02em}.muted,.empty{color:#85675f}.bar{background:#f3eae5;height:5px}.bar i{background:#c58e9d}.hero .bar{background:#89685d}.hero .bar i{background:#e6b1bd}nav{background:#fffdfb;border-color:#e6d7d0;z-index:2}nav button{background:transparent;color:#85675f;min-width:0;padding:9px 2px}nav button.active{background:#f5e5e8;color:#86475b}nav svg{display:block;margin:0 auto 5px;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.line,td,th{border-color:#eee2dc}dialog{background:#fffaf7;max-height:85dvh;overflow:auto}dialog::backdrop{background:#49332e66}input[type=checkbox]{appearance:none;width:44px!important;height:25px;padding:0;border:0;border-radius:20px;background:#d9cbc5;position:relative;flex-shrink:0}input[type=checkbox]:after{content:'';position:absolute;left:3px;top:3px;width:19px;height:19px;background:white;border-radius:50%;box-shadow:0 1px 4px #49332e30}input[type=checkbox]:checked{background:#ac657a}input[type=checkbox]:checked:after{left:22px}input[type=checkbox]:disabled{opacity:.4}.danger{background:#f8e8e8;color:#a52b38}.archived{opacity:.75}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ac657a;outline-offset:2px}
+details summary{cursor:pointer;overflow-wrap:anywhere;padding:6px 0;font-weight:650}details summary:focus-visible{outline:2px solid #ac657a;outline-offset:4px}.money-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:13px 0}.money-pair>div,.money-result,.money-cards{padding:12px;border-radius:12px;background:#faf5f1;overflow-wrap:anywhere}.money-pair small,.money-result small,.money-cards small{display:block;color:#85675f}.money-pair strong{display:block;margin-top:5px;font-size:clamp(16px,4.8vw,24px)}.money-cards{text-align:right;margin-top:10px}.money-cards>div{margin-top:8px}.money-result .big{font-size:clamp(25px,8vw,37px)}.money-alert{background:#f8e8e8;color:#8b293c}.money-alert button{margin-top:7px} .row>div,.row>span{min-width:0;overflow-wrap:anywhere} .row button{max-width:55%;overflow-wrap:anywhere} input,select,summary{max-width:100%;min-width:0} .line small{white-space:normal} @media(max-width:360px){main{padding-inline:10px}.card{padding:13px}nav button{font-size:11px}header{gap:8px}input[type=month]{max-width:49%}}
+.asset-card{margin-top:12px;padding:14px;background:#faf5f1;border-radius:13px}.asset-card small{display:block;color:#85675f}.asset-card strong{font-size:clamp(25px,7vw,36px);display:block;overflow-wrap:anywhere}.asset-sub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}.asset-sub b{font-size:16px}.asset-note{margin-top:5px;font-size:12px}.forecast-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}.forecast-parts{margin:0;padding-left:9px;border-left:1px solid #e8d4ce;min-width:0;font-size:11px;color:#65483f}.forecast-parts div{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:3px 0}.forecast-parts dd{margin:0;font-weight:650;overflow-wrap:anywhere}
 </style><main><header><h1>家計簿</h1><input id="month" type="month" aria-label="表示月"></header><div id="warning" class="notice"></div><section id="view"></section></main><nav id="nav"></nav><dialog id="dlg"><form id="form"><div id="fields"></div><div class="actions"><button type="button" onclick="dlg.close()">閉じる</button><button class="primary" type="submit">保存</button></div></form></dialog><input id="restore" type="file" accept=".json,application/json" hidden><script>
-'use strict';const $=id=>document.getElementById(id),dlg=$('dlg'),form=$('form'),key='simple-kakeibo-v1';const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);const yen=n=>Number(n).toLocaleString('ja-JP')+'円';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let db={cats:['食費','美容室','日用品','交通費','交際費','その他'].map(name=>({id:uid(),name})),budgets:{},items:[]},page='home',filter='';function validBase(d){return d&&Array.isArray(d.cats)&&d.cats.length>0&&new Set(d.cats.map(c=>c.id)).size===d.cats.length&&d.cats.every(c=>typeof c.id==='string'&&/^[a-z0-9]+$/.test(c.id)&&typeof c.name==='string'&&c.name.trim())&&d.budgets&&typeof d.budgets==='object'&&!Array.isArray(d.budgets)&&Object.entries(d.budgets).every(([m,b])=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m)&&b&&typeof b==='object'&&Object.entries(b).every(([id,n])=>d.cats.some(c=>c.id===id)&&Number.isSafeInteger(n)&&n>=0))&&Array.isArray(d.items)&&new Set(d.items.map(x=>x.id)).size===d.items.length&&d.items.every(x=>typeof x.id==='string'&&/^[a-z0-9]+$/.test(x.id)&&d.cats.some(c=>c.id===x.cat)&&Number.isSafeInteger(x.amount)&&x.amount>0&&typeof x.note==='string'&&/^\d{4}-(0[1-9]|1[0-2])-([012]\d|3[01])$/.test(x.date)&&!isNaN(Date.parse(x.date)))}function valid(d){return validBase(d)&&(!d.funds||Array.isArray(d.funds)&&new Set(d.funds.map(f=>f.id)).size===d.funds.length&&d.funds.every(f=>/^[a-z0-9]+$/.test(f.id)&&typeof f.name==='string'&&Number.isSafeInteger(f.amount)&&f.amount>=0&&Number.isInteger(f.day)&&f.day>=1&&f.day<=31&&typeof f.auto==='boolean'&&/^\d{4}-\d{2}$/.test(f.next)))&&(!d.deposits||Array.isArray(d.deposits)&&d.deposits.every(t=>typeof t.id==='string'&&typeof t.fund==='string'&&Number.isSafeInteger(t.amount)&&t.amount>=0&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)))&&d.items.every(x=>!x.fund||d.funds?.some(f=>f.id===x.fund))&&d.cats.every(c=>!c.fund||d.funds?.some(f=>f.id===c.fund))&&(!d.deposits||d.deposits.every(t=>d.funds?.some(f=>f.id===t.fund)));}function migrate(){db.funds??=[];db.deposits??=[];}try{let raw=localStorage.getItem(key);if(raw){let d=JSON.parse(raw);if(!valid(d))throw Error();db=d}}catch(e){$('warning').textContent='保存データを読み込めません。バックアップから復元してください。';}migrate();function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch(e){alert('端末への保存に失敗しました。バックアップを保存してください。');return false}}$('month').value=today().slice(0,7);const month=()=>$('month').value;function budget(m,id){if(db.cats.some(c=>c.id===id&&c.archived&&m>=c.archived))return 0;let keys=Object.keys(db.budgets).filter(k=>k<=m&&Object.hasOwn(db.budgets[k],id)).sort();return keys.length?db.budgets[keys.at(-1)][id]:0}function items(m){return db.items.filter(x=>x.date.slice(0,7)===m)}function spent(m,id){return items(m).filter(x=>!x.fund&&(!id||x.cat===id)).reduce((a,x)=>a+x.amount,0)}function total(m){return db.cats.filter(c=>!c.archived||m<c.archived).reduce((a,c)=>a+budget(m,c.id),0)}function name(id){return db.cats.find(c=>c.id===id)?.name||'その他'}function pct(s,b){return b?Math.round(s/b*100)+'%':s?'予算未設定':'—'}function bar(s,b){return `<div class="bar"><i class="${s>b?'over':''}" style="width:${b?Math.min(100,s/b*100):s?100:0}%"></i></div>`}function activeCats(){return db.cats.filter(c=>!c.archived)}function activeFunds(){return db.funds.filter(f=>!f.archived)}function visibleCats(m){return db.cats.filter(c=>!c.archived||m<c.archived||items(m).some(x=>x.cat===c.id))}function navIcon(p){let paths={home:'<path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/>',history:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',analysis:'<path d="M4 20V4M4 20h17M9 16v-5m5 5V7m5 9v-7"/>',funds:'<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 10h18M9 3h6m-5 12h4"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true">${paths[p]}</svg>`}function go(p){page=p;filter='';render()}function render(){autoDeposit();let m=month(),b=total(m),s=spent(m);$('nav').innerHTML=[['home','ホーム'],['history','履歴'],['analysis','分析'],['funds','積立'],['settings','設定']].map(([p,t])=>`<button class="${page===p?'active':''}" onclick="go('${p}')">${navIcon(p)}${t}</button>`).join('');let v='';if(page==='home'){v=`<div class="card hero"><small>今月の予算残額</small><div class="big">${yen(b-s)}</div><div class="row"><span>予算 ${yen(b)}</span><span>支出 ${yen(s)}</span></div>${bar(s,b)}<small>消化率 ${pct(s,b)}</small></div><button class="primary add" onclick="editItem()">＋ 支出を登録</button>${activeFunds().length?`<div class="card row"><span>積立残高</span><strong>${yen(activeFunds().reduce((a,f)=>a+balance(f.id),0))}</strong><button onclick="go('funds')">詳細 ›</button></div>`:''}<h2>カテゴリ別予算</h2>`+visibleCats(m).map(c=>{let a=budget(m,c.id),z=spent(m,c.id);return `<div class="card"><div class="row"><strong>${esc(c.name)}</strong><button onclick="editBudget('${c.id}')">予算変更</button></div>${bar(z,a)}<div class="row muted"><span>予算 ${yen(a)}</span><span>支出 ${yen(z)}</span></div><div class="row" style="margin-top:10px"><strong class="${z>a?'bad':''}">残り ${yen(a-z)}</strong><button onclick="showCat('${c.id}')">明細 ›</button></div></div>`}).join('')}if(page==='history'){let list=items(m).filter(x=>!filter||x.cat===filter).sort((a,b)=>b.date.localeCompare(a.date));v=`<button class="primary add" onclick="editItem()">＋ 支出を登録</button><select onchange="filter=this.value;render()"><option value="">すべてのカテゴリ</option>${db.cats.map(c=>`<option value="${c.id}" ${filter===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><div class="card"><div class="row"><strong>支出合計</strong><strong>${yen(list.reduce((a,x)=>a+x.amount,0))}</strong></div>${list.map(x=>`<div class="line row"><div><div class="muted">${esc(x.date)} ・ ${esc(name(x.cat))}${x.fund?' ・ 積立：'+esc(fundName(x.fund)):''}</div>${esc(x.note||name(x.cat))}</div><button onclick="editItem('${x.id}')">${yen(x.amount)} ›</button></div>`).join('')||'<div class="empty">支出はまだありません</div>'}</div>`}if(page==='analysis'){let y=m.slice(0,4),prev=new Date(+y,+m.slice(5)-2,1),pm=prev.getFullYear()+'-'+String(prev.getMonth()+1).padStart(2,'0'),months=Array.from({length:12},(_,i)=>y+'-'+String(i+1).padStart(2,'0')),ab=months.reduce((a,k)=>a+total(k),0),as=months.reduce((a,k)=>a+spent(k),0);v=`<div class="card"><h2>月間予実（通常予算）</h2><div class="row"><span>全支出（積立支出含む）</span><strong>${yen(items(m).reduce((a,x)=>a+x.amount,0))}</strong></div><div class="row"><span>積立からの支出</span><strong>${yen(items(m).filter(x=>x.fund).reduce((a,x)=>a+x.amount,0))}</strong></div><div class="row"><span>予算消化率</span><strong>${pct(s,b)}</strong></div><div class="row"><span>前月支出との差</span><strong>${yen(s-spent(pm))}</strong></div><table><tr><th>カテゴリ</th><th>予算</th><th>実績</th><th>残額</th></tr>${db.cats.map(c=>`<tr><td>${esc(c.name)}</td><td>${budget(m,c.id).toLocaleString()}</td><td>${spent(m,c.id).toLocaleString()}</td><td>${(budget(m,c.id)-spent(m,c.id)).toLocaleString()}</td></tr>`).join('')}</table></div><div class="card"><h2>${y}年の予実（通常予算）</h2><div class="row"><span>年間全支出</span><strong>${yen(db.items.filter(x=>x.date.startsWith(y+'-')).reduce((a,x)=>a+x.amount,0))}</strong></div><p class="muted">将来月の予算は直近の設定を引き継いだ見込みです。</p><div class="row"><span>年間予算</span><strong>${yen(ab)}</strong></div><div class="row"><span>年間支出</span><strong>${yen(as)}</strong></div><div class="row"><span>年間残額</span><strong>${yen(ab-as)}</strong></div><table><tr><th>月</th><th>予算</th><th>実績</th><th>残額</th></tr>${months.map((k,i)=>`<tr><td>${i+1}月</td><td>${total(k).toLocaleString()}</td><td>${spent(k).toLocaleString()}</td><td>${(total(k)-spent(k)).toLocaleString()}</td></tr>`).join('')}</table></div>`}if(page==='funds'){v=fundView()}if(page==='settings'){v=`<div class="card"><h2>カテゴリ</h2>${activeCats().map((c,i)=>`<div class="line row"><span>${esc(c.name)}</span><div><button onclick="move('${c.id}',-1)" ${i===0?'disabled':''}>↑</button> <button onclick="editCat('${c.id}')">編集</button></div></div>`).join('')}<button class="add" onclick="editCat()">＋ カテゴリ追加</button></div><div class="card"><h2>データ管理</h2><button class="add" onclick="backup()">バックアップを保存</button><button class="add" onclick="$('restore').click()">バックアップから復元</button><p class="muted">データはこのブラウザに保存されます。ファイルの差し替えや端末変更前には必ずバックアップしてください。</p></div>`}$('view').innerHTML=v}function showCat(id){page='history';filter=id;render()}function modal(html,fn){$('fields').innerHTML=html;form.onsubmit=e=>{e.preventDefault();if(fn(new FormData(form))===false)return;save();dlg.close();render()};dlg.showModal()}function editItem(id){if(!id&&!activeCats().length){alert("カテゴリを追加してください");return}let x=db.items.find(x=>x.id===id),d=x?.date||(month()===today().slice(0,7)?today():month()+'-01');modal(`<h2>${x?'支出を編集':'支出を登録'}</h2><label>金額（円）</label><input name="amount" type="number" inputmode="numeric" min="1" max="999999999" step="1" required value="${x?.amount||''}"><label>カテゴリ</label><select name="cat" required>${db.cats.filter(c=>!c.archived||c.id===x?.cat).map(c=>`<option value="${c.id}" ${c.id===(x?.cat||filter)?'selected':''}>${esc(c.name)}</option>`).join('')}</select><label>内容（任意）</label><input name="note" maxlength="200" value="${esc(x?.note||'')}" placeholder="例：コンビニ"><label>日付</label><input name="date" type="date" required value="${d}">${x?`<button type="button" class="danger add" onclick="removeItem('${id}')">この支出を削除</button>`:''}`,f=>{let a={id:id||uid(),amount:Number(f.get('amount')),cat:f.get('cat'),note:f.get('note'),date:f.get('date')};a.fund=x&&x.cat===a.cat?(x.fund||''):(db.cats.find(c=>c.id===a.cat)?.fund||'');if(a.fund&&balance(a.fund)+(x?.fund===a.fund?x.amount:0)<a.amount&&!confirm('積立残高を超えます。登録しますか？'))return false;if(x)db.items[db.items.indexOf(x)]=a;else db.items.push(a);$('month').value=a.date.slice(0,7)})}function removeItem(id){if(confirm('この支出を削除しますか？')){db.items=db.items.filter(x=>x.id!==id);save();dlg.close();render()}}function editBudget(id){modal(`<h2>${esc(name(id))}の予算</h2><p class="muted">${month()}以降に適用（後の月に個別設定がある場合はその設定を優先）</p><label>月間予算（円）</label><input name="amount" type="number" inputmode="numeric" min="0" max="999999999" step="1" required value="${budget(month(),id)}">`,f=>{(db.budgets[month()]??={})[id]=Number(f.get('amount'))})}function editCat(id){let c=db.cats.find(c=>c.id===id);modal(`<h2>カテゴリ${c?'編集':'追加'}</h2><label>名前</label><input name="name" required maxlength="40" value="${esc(c?.name||'')}"><label class="row">積立先からの引き出し <input style="width:auto" type="checkbox" name="useFund" ${c?.fund?'checked':''} ${activeFunds().length?'':'disabled'} onchange="$('fundChoice').hidden=!this.checked"></label>${!activeFunds().length?'<p class="muted">積立先を作成すると設定できます。</p>':''}<div id="fundChoice" ${c?.fund?'':'hidden'}>${activeFunds().length>1?`<label>積立先</label><select name="fund">${activeFunds().map(f=>`<option value="${f.id}" ${c?.fund===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`:''}</div>${c?`<button type="button" class="danger add" onclick="deleteCat('${id}')">カテゴリを削除</button>`:''}`,f=>{let n=f.get('name').trim();if(!n)return;let fund=f.get('useFund')?(f.get('fund')||activeFunds()[0]?.id||''):'';if(c)Object.assign(c,{name:n,fund});else db.cats.push({id:uid(),name:n,fund})})}function move(id,delta){let a=activeCats(),k=a.findIndex(c=>c.id===id),target=a[k+delta];if(!target)return;let i=db.cats.findIndex(c=>c.id===id),j=db.cats.indexOf(target);[db.cats[i],db.cats[j]]=[db.cats[j],db.cats[i]];save();render()}function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='家計簿_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}$('restore').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let d=JSON.parse(await f.text());if(!valid(d))throw Error();if(confirm('現在のデータをバックアップの内容で置き換えますか？')){db=d;migrate();save();render()}}catch(e){alert('有効な家計簿バックアップではありません。')}finally{$('restore').value=''}};function fundName(id){return db.funds.find(f=>f.id===id)?.name||'積立'}
+'use strict';
+/* Pure local-date / ledger calculations. Inputs: calendar strings (YYYY-MM-DD), signed integer yen. */
+const Fin = (() => {
+ const month = d => d.slice(0,7);
+ const iso = d => d.toISOString().slice(0,10);
+ const shift = (m,n) => iso(new Date(Date.UTC(+m.slice(0,4),+m.slice(5)-1+n,1))).slice(0,7);
+ const date = (m,n) => m+'-'+String(Math.min(n,new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate())).padStart(2,'0');
+ const add = (d,n) => iso(new Date(Date.parse(d)+n*86400000));
+ const max = (a,b) => a>b?a:b;
+ const period = (c,d) => d>date(month(d),c.close)?shift(month(d),1):month(d);
+ const due = (c,m) => date(shift(m,c.lag),c.day);
+ // Japanese public holiday dates, including substitute and citizens' holidays:
+ // Cabinet Office, https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html (2026–2027).
+ const holidays=new Set((
+  '2026-01-01 2026-01-12 2026-02-11 2026-02-23 2026-03-20 2026-04-29 2026-05-03 2026-05-04 2026-05-05 2026-05-06 2026-07-20 2026-08-11 2026-09-21 2026-09-22 2026-09-23 2026-10-12 2026-11-03 2026-11-23 '+
+  '2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'
+ ).split(' '));
+ const holidayCovered=d=>d>='2026-01-01'&&d<='2027-12-31';
+ const nonBusiness=d=>[0,6].includes(new Date(d).getUTCDay())||holidays.has(d)||['12-31','01-01','01-02','01-03'].includes(d.slice(5));
+ function adjust(d,mode){if(mode!=='prev'&&mode!=='next')return d;while(nonBusiness(d))d=add(d,mode==='prev'?-1:1);return d;}
+ function payday(c,m){
+  const n=due(c,m),d=adjust(n,c.holidayShift??'next'),closing=date(m,c.close);
+  return d<closing?adjust(n,'next'):d;
+ }
+ const closed = (c,m,t) => date(m,c.close)<t;
+ const billKey = (id,m) => id+'_'+m;
+ const sum = arr => arr.reduce((a,b)=>a+b,0);
+ function cardGroups(db,t, occurrences){
+  const cards=new Map(db.cards.map(c=>[c.id,c])), groups=new Map();
+  function bucket(c,m){const k=billKey(c.id,m);if(!groups.has(k))groups.set(k,{k,c,period:m,usage:0,planned:0,actualUsage:0});return groups.get(k)}
+  for(const x of db.items){const c=x.pay?.[0]==='c'?cards.get(x.pay.slice(1)):null;if(!c)continue;const g=bucket(c,x.cardPeriod||period(c,x.date));g.usage+=x.amount;if(x.date<=t)g.actualUsage+=x.amount}
+  for(const x of occurrences){const c=x.pay?.[0]==='c'?cards.get(x.pay.slice(1)):null;if(!c||x.amount>=0)continue;bucket(c,period(c,x.date)).planned-=x.amount}
+  for(const c of db.cards)if(!c.archived)bucket(c,period(c,t));
+  for(const [k,o] of Object.entries(db.bills)){
+   const c=cards.get(o.card);if(!c)continue;
+   if(o.period){bucket(c,o.period);continue}
+   if(!groups.has(k))groups.set(k,{k,c,period:null,usage:0,planned:0,actualUsage:0});
+  }
+  return [...groups.values()].map(g=>{
+   const o=db.bills[g.k]||{}, nominal=g.period?due(g.c,g.period):o.date;
+   const d=o.date||(g.period?payday(g.c,g.period):nominal);
+   const paid=!!o.paid;
+   return {...g,date:d,nominal,holidayFallback:!o.date&&g.period&&g.c.holidayShift==='prev'&&adjust(nominal,'prev')<date(g.period,g.c.close),holidayUnknown:!o.date&&g.period&&(g.c.holidayShift??'next')!=='none'&&(!holidayCovered(nominal)||!holidayCovered(d)),amount:o.amount??(g.usage+g.planned),known:o.amount!=null,manual:!!o.date,paid,actual:o.actual||d,account:o.account||g.c.account,
+    status:paid?'支払い済み':o.amount!=null?'請求額確定':!g.period||closed(g.c,g.period,t)?'締め済み・請求額未確定':'集計中'};
+  }).sort((a,b)=>a.date.localeCompare(b.date)||a.k.localeCompare(b.k));
+ }
+ function occurrences(db,t,end){
+  const out=[];
+  for(const r of db.rules){
+   if(r.archived)continue;
+   const candidateMonths=[];
+   for(let m=month(r.start);m<=(r.repeat===false?month(r.start):shift(month(end),1));m=shift(m,1))candidateMonths.push(m);
+   for(const key of Object.keys(db.ruleMods))if(r.repeat!==false&&key.startsWith(r.id+'_')){
+    const m=key.slice(r.id.length+1);if(/^20\d\d-(0[1-9]|1[0-2])$/.test(m)&&m>=month(r.start)&&!candidateMonths.includes(m))candidateMonths.push(m);
+   }
+   for(const m of candidateMonths.sort()){
+    const mod=db.ruleMods[r.id+'_'+m]||{},nominal=r.repeat===false?r.start:date(m,r.day),d=mod.date||adjust(nominal,r.holidayShift);
+    const holidayUnknown=!mod.date&&['prev','next'].includes(r.holidayShift)&&(!holidayCovered(nominal)||!holidayCovered(d));
+    const already=db.cashflows.some(x=>x.rule===r.id&&x.month===m)||db.items.some(x=>x.rule===r.id&&x.ruleMonth===m);
+    if(!mod.skip&&!already&&(mod.date||nominal>=r.start)&&d<=end)out.push({id:r.id+'_'+m,rule:r.id,month:m,date:d,nominal,holidayUnknown,name:r.name,amount:mod.amount??r.amount,account:r.account,pay:r.pay});
+    if(r.repeat===false)break;
+   }
+  }
+  return out;
+ }
+ function build(db,t){
+  let end=date(shift(month(t),1),31);
+  for(const c of db.cards) if(!c.archived){let m=period(c,t);end=max(end,payday(c,m));}
+  for(const o of Object.values(db.bills))if(!o.paid&&o.date)end=max(end,o.date);
+  for(const x of db.items)if(x.pay?.startsWith('c')){const c=db.cards.find(c=>c.id===x.pay.slice(1));if(c)end=max(end,payday(c,x.cardPeriod||period(c,x.date)));}
+  const occ=occurrences(db,t,end);
+  const allBills=cardGroups(db,t,occ);
+  const ev=[];
+  const put=(id,date,account,amount,name,actual,more={})=>{if(date&&account&&amount)ev.push({id,date,account,amount,name,actual,...more})};
+  for(const x of db.items){
+   const account=x.pay?.startsWith('a')?x.pay.slice(1):x.pay==='wallet'&&db.accounts.some(a=>a.id==='cashwallet'&&a.wallet===true)?'cashwallet':null;
+   if(account)put('item:'+x.id,x.date,account,-x.amount,x.note||'支出',true);
+  }
+  for(const x of db.cashflows){
+   put('flow:'+x.id,x.date,x.account,x.to?-x.amount:x.amount,x.name,!x.pending,{pending:x.pending,flow:x.id,transfer:!!x.to});
+   if(x.to)put('flow:'+x.id,x.date,x.to,x.amount,x.name,!x.pending,{pending:x.pending,flow:x.id,transfer:true});
+  }
+  for(const b of allBills)put('bill:'+b.k,b.paid?b.actual:b.date,b.account,-b.amount,b.c.name+' 引落',b.paid,{bill:b.k});
+  for(const x of occ)if(!x.pay?.startsWith('c'))put('rule:'+x.id,x.date,x.account,x.amount,x.name,false,{rule:x.rule,month:x.month,holidayUnknown:x.holidayUnknown});
+  return {end,bills:allBills,events:ev,occ};
+ }
+ function current(a,ev,t){
+  const m=a.mark;
+  return m.amount+sum(ev.filter(x=>x.account===a.id&&x.actual&&x.date<=t&&(x.date>m.date||m.apply.includes(x.id))).map(x=>x.amount));
+ }
+ function simulate(a,ev,t,end){
+  let n=current(a,ev,t),rows=[],lows=[];
+  const upcoming=ev.filter(x=>x.account===a.id&&x.date<=end&&(!x.actual||x.date>t)).map(x=>({...x,when:x.date<t?t:x.date,excluded:x.date<t&&x.amount>0&&!x.actual}));
+  upcoming.sort((a,b)=>a.when.localeCompare(b.when)||a.amount-b.amount||a.id.localeCompare(b.id));
+  let low=null;
+  for(const x of upcoming){
+   if(!x.excluded)n+=x.amount;
+   const row={...x,n};rows.push(row);
+   if(n<0&&!x.excluded&&x.amount<0){const prev=lows.at(-1);if(prev?.date===x.when){if(n<prev.n)Object.assign(prev,{n,name:x.name})}else lows.push({date:x.when,n,name:x.name,account:a.name});}
+  }
+  low=lows[0]||null;return {n,rows,low,lows};
+ }
+ function forecastBreakdown(db,ev,t,end){
+  const result={assets:0,deposits:0,cards:0,otherOut:0,total:0},byTransfer=new Map();
+  for(const a of db.accounts){
+   result.assets+=current(a,ev,t);
+   const f=simulate(a,ev,t,end);result.total+=f.n;
+   for(const x of f.rows)if(!x.excluded){
+    if(x.transfer){if(!byTransfer.has(x.id))byTransfer.set(x.id,[]);byTransfer.get(x.id).push(x.amount);}
+    if(x.bill)result.cards-=x.amount;
+    else if(x.amount>0)result.deposits+=x.amount;
+    else result.otherOut-=x.amount;
+   }
+  }
+  // A same-date internal transfer does not add to income or spending.
+  for(const v of byTransfer.values())if(v.length===2&&v[0]+v[1]===0){const n=Math.abs(v[0]);result.deposits-=n;result.otherOut-=n}
+  return result;
+ }
+ // v0.5 stored opening date and actually posted events; compute exactly once before adopting snapshots.
+ function migrate(db,t){
+  for(const prop of ['funds','deposits','accounts','cards','cashflows','rules'])db[prop]??=[];
+  db.bills??={};db.ruleMods??={};
+  if(db.financeVersion===6)return;
+  const oldBills={...db.bills};
+  for(const a of db.accounts)if(!a.mark){
+   const amounts=db.cashflows.filter(x=>x.account===a.id&&x.date>=a.start&&x.date<=t).map(x=>x.amount);
+   for(const x of db.items)if(x.pay==='a'+a.id&&x.date>=a.start&&x.date<=t)amounts.push(-x.amount);
+   for(const o of Object.values(oldBills)){const c=db.cards.find(c=>c.id===o.card),d=o.actual||o.date;if(c?.account===a.id&&o.paid&&d>=a.start&&d<=t)amounts.push(-o.amount);}
+   a.mark={date:t,amount:(a.initial??0)+sum(amounts),apply:[]};a.snapshots??=[];
+  }
+  for(const [old,o] of Object.entries(oldBills)){
+   const c=db.cards.find(c=>c.id===o.card);
+   if(!c||o.period||!o.date)continue;
+   const m=shift(month(o.date),-c.lag);
+   if(due(c,m)!==o.date)continue; // Old hand-entered payment dates remain stand-alone.
+   const k=billKey(c.id,m);
+   if(db.bills[k])continue;
+   db.bills[k]={...o,period:m};delete db.bills[old];
+  }
+  db.financeVersion=6;
+ }
+ return {month,shift,date,add,period,due,payday,adjust,holidayCovered,closed,billKey,build,current,simulate,forecastBreakdown,migrate,cardGroups,occurrences};
+})();
+function opts(list,selected){return list.map(x=>`<option value="${esc(x.id)}" ${selected===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}
+function payOptions(p){return '<option value="">未指定・現金（口座反映なし）</option>'+opts(db.accounts.filter(a=>!a.wallet).map(a=>({...a,id:'a'+a.id})),p)+opts(db.cards.map(c=>({...c,id:'c'+c.id,name:'カード：'+c.name})),p)}
+const amt=(n,v,min=-999999999,max=999999999)=>`<input name="${n}" type="number" inputmode="decimal" min="${min}" max="${max}" step="1" required value="${v??''}">`;
+const dayOptions=n=>Array.from({length:31},(_,i)=>`<option value="${i+1}" ${n===i+1?'selected':''}>${i===30?'末日':(i+1)+'日'}</option>`).join('');
+const dayText=n=>n===31?'末日':n+'日';
+const lagText=n=>['当月','翌月','翌々月'][n]||n+'か月後（旧設定）';
+const shiftOptions=v=>[['prev','前営業日'],['next','翌営業日'],['none','日付を変えない']].map(([k,n])=>`<option value="${k}" ${v===k?'selected':''}>${n}</option>`).join('');
+const shiftText=v=>({prev:'前営業日',next:'翌営業日',none:'変更なし'})[v]||'変更なし';
+const holidayHint='土日・祝日・銀行の年末年始休業日を補正。祝日の内蔵データは2026〜2027年のみ。';
+const dateText=d=>d?Number(d.slice(5,7))+'月'+Number(d.slice(8,10))+'日':'—';
+const bankList=()=>db.accounts.filter(a=>!a.wallet);
+const accountName=id=>db.accounts.find(a=>a.id===id)?.name||'口座未設定';
+const cleanName=f=>f.get('name').trim();
+function fin(){return Fin.build(db,today())}
+function checkName(n){if(n)return true;alert('名前を入力してください。');return false}
+function markApplies(event){return db.accounts.some(a=>a.mark.apply.includes(event))}
+function historicalChoice(event,preset=false){
+ return `<label class="row">残高確認日以前の取引も残高に反映<input name="backApply" type="checkbox" ${(preset||markApplies(event))?'checked':''}></label><p class="muted">その金額が入力済みの残高に含まれていない場合だけオン。すでに含まれているならオフ。</p>`
+}
+function applyHistorical(event,accounts,d,enabled){
+ for(const a of db.accounts){
+  a.mark.apply=a.mark.apply.filter(k=>k!==event);
+  if(enabled&&accounts.includes(a.id)&&d<=a.mark.date)a.mark.apply.push(event);
+ }
+}
+function moneyHome(){
+ const t=today(),z=fin(),cards=db.cards.filter(c=>!c.archived),cycles=cards.map(c=>{const p=Fin.period(c,t);return z.bills.find(b=>b.c.id===c.id&&b.period===p)}).filter(Boolean);
+ const target=cycles.map(b=>b.date).sort().at(-1);
+ const alerts=bankList().flatMap(a=>Fin.simulate(a,z.events,t,z.end).lows).sort((a,b)=>a.date.localeCompare(b.date)||a.n-b.n);
+ const a=alerts[0], parts=target?Fin.forecastBreakdown(db,z.events,t,target):null;
+ const funds=activeFunds().reduce((n,f)=>n+balance(f.id),0);
+ const assetsTotal=db.accounts.reduce((n,a)=>n+Fin.current(a,z.events,t),funds);
+ const assets=db.accounts.length||activeFunds().length?yen(assetsTotal):'—';
+ const terms=parts?[['現在資産',assetsTotal,''],['積立分を除く',Math.abs(funds),funds<0?'＋':'−'],['入金予定',parts.deposits,'＋'],['カード引落',parts.cards,'−'],['その他出金',parts.otherOut,'−']].filter(([label,n])=>label==='現在資産'||n):[];
+ return (a?`<aside class="card money-alert" role="status"><strong>${dateText(a.date)}の入出金に注意</strong><div>引き落とし口座で${yen(-a.n)}不足する見込み</div><button type="button" onclick="go('money')">詳細 ›</button></aside>`:'')+
+ `<details class="card money-fold" ${moneyOpen?'open':''} ontoggle="moneyOpen=this.open"><summary>資金状況</summary><div class="asset-card">
+ <div><small>現在資産合計</small><strong>${assets}</strong></div>
+ <div class="asset-sub"><small>うち 積立残高</small><b>${yen(funds)}</b></div>
+ <small class="asset-note">預金・現金・積立の合計</small></div>
+ ${parts?`<div class="money-result forecast-layout">
+  <div><small>カード支払い後の予測残高</small><div class="big">${yen(parts.total)}</div><small>${dateText(target)}時点・登録済みの予定のみ</small></div>
+  <dl class="forecast-parts" aria-label="予測残高の内訳">${terms.map(([label,n,sign])=>`<div><dt>${label}</dt><dd>${sign}${yen(n)}</dd></div>`).join('')}</dl>
+ </div>`:''}
+ ${cycles.length?`<div class="money-cards"><small>現在のカード利用額</small>${cycles.map(b=>`<div><strong>${esc(b.c.name)} ${yen(b.actualUsage)}</strong><small>${dateText(Fin.date(b.period,b.c.close))}締め・${dateText(b.date)}支払予定</small></div>`).join('')}</div>`:''}
+ <button class="add" onclick="go('money')">入出金予定の詳細 ›</button></details>`
+}
+function moneyView(){
+ const t=today(),z=fin(),ahtml=db.accounts.map(a=>{
+  const f=Fin.simulate(a,z.events,t,z.end);
+  return `<div class="card"><div class="row"><strong>${esc(a.name)}</strong><button onclick="editAccount('${a.id}')">残高を確認・修正</button></div><div class="big">${yen(Fin.current(a,z.events,t))}</div><div class="row"><span>${dateText(z.end)}の予測残高</span><strong>${yen(f.n)}</strong></div>
+  ${f.lows.map(x=>`<p class="bad">${esc(x.date)}・${yen(-x.n)}不足の見込み</p>`).join('')}
+  <button class="add" onclick="editFlow('${a.id}')">＋ 入出金を登録</button>
+  <details><summary>入出金予定・残高の推移（${f.rows.length}件）</summary>${f.rows.map(x=>`<div class="line"><div class="row"><span>${esc(x.date)} ${esc(x.name)}</span><strong>${x.amount>0?'+':''}${yen(x.amount)}</strong></div><div class="row muted"><span>${x.excluded?'期限経過の未確認入金（予測外）':x.date<t?'期限経過・未確認':'予定'}${x.holidayUnknown?'・祝日データ範囲外':''} ／ 残高 ${yen(x.n)}</span>${x.rule?`<button onclick="editOccurrence('${x.rule}','${x.month}')">予定・実績</button>`:x.flow?`<button onclick="editFlow('${a.id}','${x.flow}')">確認</button>`:''}</div></div>`).join('')||'<p class="muted">予定なし</p>'}</details>
+  <details><summary>残高確認履歴</summary><div class="line">${esc(a.mark.date)} ${yen(a.mark.amount)}（現在の基準）</div>${(a.snapshots||[]).slice().reverse().map(s=>`<div class="line">${esc(s.date)} ${yen(s.amount)}</div>`).join('')}</details></div>`
+ }).join('');
+ const bhtml=db.cards.map(c=>{
+ const b=z.bills.filter(b=>b.c.id===c.id&&(!b.paid||b.amount||db.bills[b.k])&&(b.amount||db.bills[b.k]||b.period===Fin.period(c,t)));
+ const row=x=>`<div class="line row"><span>${x.period?esc(x.period)+'締め ／ ':''}${esc(x.date)}<br><small>${x.status}${x.holidayFallback?'・締め日前に戻せないため翌営業日':!x.manual&&x.date!==x.nominal?'・休日補正':''}${x.holidayUnknown?'・祝日データ範囲外':''}</small></span><button onclick="editBill('${c.id}','${x.k}')">${yen(x.amount)} ›</button></div>`;
+ const usage=z.bills.find(x=>x.c.id===c.id&&x.period===Fin.period(c,t))?.actualUsage??0;
+ return `<div class="card"><div class="row"><strong>${esc(c.name)}</strong><button onclick="editCard('${c.id}')">設定</button></div><p class="muted">${dayText(c.close)}締め・${lagText(c.lag)}${dayText(c.day)}払い ／ ${esc(accountName(c.account))}</p><div class="row"><span>現在集計中の利用額</span><strong>${yen(usage)}</strong></div><button class="add" onclick="editBill('${c.id}')">＋ 既存未払金・請求額</button>${b.filter(x=>!x.paid).map(row).join('')}${b.some(x=>x.paid)?`<details><summary>支払い済みの請求</summary>${b.filter(x=>x.paid).map(row).join('')}</details>`:''}</div>`
+ }).join('');
+ return `<h2>残高と引き落とし口座</h2><button class="add primary" onclick="editAccount()">＋ 口座を追加</button><button class="add" onclick="editWallet()">手元の現金残高を入力</button>${ahtml}
+ <p class="muted">同日中は出金を先に見積もります。期限を過ぎた未確認の出金は今すぐ必要とみなし、未確認の入金は見込みに含めません。</p>
+ <h2>カードと請求</h2><button class="add" onclick="editCard()">＋ カードを追加</button>${bhtml}<p class="muted">${holidayHint} 実際の明細日が異なる場合は、請求ごとに日付を直せます。</p>
+ <h2>給与・固定費</h2><button class="add" onclick="editRule()">＋ 給与・固定費予定</button>
+ ${db.rules.filter(r=>!r.archived).map(r=>`<div class="card"><div class="row"><span>${esc(r.name)}<br><small>${r.repeat===false?esc(r.start):'毎月 '+dayText(r.day)}${r.holidayShift&&r.holidayShift!=='none'?'（休日は'+shiftText(r.holidayShift)+'）':''} ／ ${yen(Math.abs(r.amount))}</small></span><button onclick="editRule('${r.id}')">設定</button></div><details><summary>月ごとの予定・実績登録</summary>${z.occ.filter(x=>x.rule===r.id).map(x=>`<div class="line row"><span>${esc(x.date)} ／ ${yen(Math.abs(x.amount))}</span><button onclick="editOccurrence('${r.id}','${x.month}')">変更・実績</button></div>`).join('')||'<p class="muted">未確認の予定なし</p>'}</details></div>`).join('')}
+ <h2>入出金実績</h2><details class="card"><summary>実績を表示</summary>${db.cashflows.filter(x=>!x.pending).slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="line row"><div>${esc(x.date)}<br>${esc(x.name)}</div><button onclick="editFlow('${x.account}','${x.id}')">${yen(x.amount)} ›</button></div>`).join('')||'<p class="muted">実績なし</p>'}</details>
+ <p class="muted">積立は別枠です。カード引落は月の支出には再計上しません。以前の口座間移動は履歴に残します。予定は実際に発生したら実績登録してください。</p>`
+}
+function editWallet(){editAccount('cashwallet',true)}
+function editAccount(id,wallet=false){
+ wallet=wallet||id==='cashwallet';
+ const a=db.accounts.find(x=>x.id===id),value=a?Fin.current(a,fin().events,today()):0;
+ modal(`<h2>${wallet?'手元の現金':a?'口座設定':'口座追加'}</h2>${wallet?'':'<label>口座名</label><input name="name" maxlength="60" required value="'+esc(a?.name||'')+'">'}<label>${wallet?'現在の現金残高':'現在の口座残高'}</label>${amt('current',value)}
+ <p class="muted">銀行アプリなどに出ている残高を入力。すでにその残高に含まれる取引はもう一度計上しません。</p>`,f=>{
+ const n=wallet?'手元の現金':cleanName(f);if(!checkName(n))return false;
+ const amount=+f.get('current'); if(a){a.name=n;if(amount!==value){
+  if(!confirm('入力した残高を新しい基準にしますか？ これまでに登録済みの取引は再計上しません。'))return false;
+  (a.snapshots??=[]).push(structuredClone(a.mark));a.mark={date:today(),amount,apply:[]};
+ }}else db.accounts.push({id:wallet?'cashwallet':uid(),wallet,name:n,mark:{date:today(),amount,apply:[]},snapshots:[]});
+ });
+}
+function editCard(id){
+ if(!bankList().length)return alert('先に引き落とし口座を登録してください。');
+ const c=db.cards.find(x=>x.id===id);
+ const locked=c&&(db.items.some(x=>x.pay==='c'+id)||Object.values(db.bills).some(b=>b.card===id)||db.rules.some(r=>r.pay==='c'+id));
+ modal(`<h2>カード設定</h2><label>カード名</label><input name="name" maxlength="60" required value="${esc(c?.name||'')}"><label>引き落とし口座</label><select name="account" required>${opts(bankList(),c?.account)}</select>
+ <label>締め日</label><select name="close" required>${dayOptions(c?.close??31)}</select>
+ <label>支払日</label><div class="money-pair"><select name="lag" required>${(c?.lag===3?[0,1,2,3]:[0,1,2]).map(i=>`<option value="${i}" ${i===(c?.lag??1)?'selected':''}>${lagText(i)}</option>`).join('')}</select><select name="day" required>${dayOptions(c?.day??26)}</select></div>
+ <label>支払日が休業日の場合</label><select name="holidayShift">${shiftOptions(c?.holidayShift??'next')}</select>
+ <p class="muted">${holidayHint} 締め日より前にずれるときは翌営業日を表示します。</p>
+ ${locked?'<p class="muted">履歴があるカードの締め・支払条件は保持します。個別の支払日は請求画面で修正できます。</p>':''}`,f=>{
+ const n=cleanName(f),x={id:id||uid(),name:n,account:f.get('account'),close:+f.get('close'),lag:+f.get('lag'),day:+f.get('day'),holidayShift:f.get('holidayShift')||'next'};
+ if(!checkName(n))return false;
+ if(x.lag===0&&x.day<x.close){alert('支払日を締め日以降にしてください。');return false;}
+ if(locked&&['account','close','lag','day'].some(k=>x[k]!==c[k])){alert('過去の請求を守るため、条件を変える場合はカードを追加してください。');return false}
+ if(c)Object.assign(c,x);else db.cards.push(x)
+ });
+}
+function editBill(id,key){
+ const b=fin().bills.find(b=>b.k===key),c=db.cards.find(c=>c.id===id),old=key&&db.bills[key];
+ modal(`<h2>請求額・支払確認</h2><p>${esc(c.name)}${b?.period?' ／ '+esc(b.period)+'締め':''}</p>
+ ${!b?`<label>請求期間（つなげたい場合。既存未払を別で入れる場合は空欄）</label><input name="period" type="month">`:''}
+ <label>支払予定日（カード会社の明細で確認）</label><input name="date" type="date" value="${b?.date||today()}" required>
+ ${b?`<label class="row">請求額が確定<input type="checkbox" name="confirmed" ${b.known?'checked':''}></label><p class="muted">未確定のまま日付だけ修正できます。</p>`:''}
+ <label>請求額（円）</label>${amt('amount',b?.amount??0,0)}
+ <label class="row">支払い済み<input type="checkbox" name="paid" ${b?.paid?'checked':''}></label><label>実際の支払日</label><input name="actual" type="date" max="${today()}" value="${b?.paid?b.actual:today()}" ${b?.paid?'':'onchange="this.form.elements.backApply.checked=this.value===this.defaultValue"'}>
+ ${historicalChoice('bill:'+key,!b?.paid)}
+ ${b?.period?`<p class="muted">取引の請求期間を変えるには、履歴の支出編集から該当取引を修正してください。</p>`:''}
+ ${old?`<button type="button" class="danger add" onclick="removeBill('${key}')">${b?.period?'この請求の手動設定を解除':'この未払金の登録を削除'}</button>`:''}`,f=>{
+ const p=b?.period||f.get('period')||null,d=f.get('date'),paid=!!f.get('paid'),actual=paid?f.get('actual'):'';
+ if(p&&d<Fin.date(p,c.close))return alert('支払予定日が締め日より前です。'),false;
+ if(paid&&(!actual||actual>today()))return alert('実際の支払日を確認してください。'),false;
+ const k=key||(p?Fin.billKey(id,p):id+'_old'+uid());
+ if(!key&&db.bills[k])return alert('同じ請求期間の設定がすでにあります。該当の行から編集してください。'),false;
+ const value={card:id,period:p,date:d,paid,actual};if(!b||paid||f.get('confirmed'))value.amount=+f.get('amount');
+ db.bills[k]=value;
+ applyHistorical('bill:'+k,[b?.account||c.account],actual,paid&&!!f.get('backApply'));
+ });
+}
+function removeBill(key){
+ if(!confirm('この手動設定を解除しますか？ カードの利用履歴は消えません。'))return;
+ delete db.bills[key];applyHistorical('bill:'+key,[],'',false);save();dlg.close();render();
+}
+function editFlow(account,id){
+ const x=db.cashflows.find(x=>x.id===id),key=id||uid();
+ if(x?.to){modal(`<h2>旧版の口座間移動</h2><p>${esc(x.date)}　${yen(x.amount)}</p><p>${esc(accountName(x.account))} → ${esc(accountName(x.to))}</p><p class="muted">以前の記録は残高計算に残しています。新版で口座間移動の追加・変更はできません。</p>`,()=>true);return;}
+ modal(`<h2>入出金</h2><label>内容</label><input name="name" maxlength="100" required value="${esc(x?.name||'')}">
+ <label>入出金先</label><select name="account">${opts(db.accounts,x?.account||account)}</select>
+ <label>金額（円。入金は＋、出金は−）</label>${amt('amount',x?.amount)}
+ <label>日付</label><input name="date" type="date" required value="${x?.date||today()}" ${x?'':'onchange="this.form.elements.backApply.checked=this.value===this.defaultValue"'}>
+ <label class="row">まだ予定（未実施）<input name="pending" type="checkbox" ${x?.pending?'checked':''}></label>${historicalChoice('flow:'+key,!x)}
+ ${x?`<button class="danger add" type="button" onclick="deleteFlow('${x.id}')">削除</button>`:''}`,f=>{
+ const n=cleanName(f),account=f.get('account'),amount=+f.get('amount'),date=f.get('date'),pending=!!f.get('pending');
+ if(!checkName(n))return false;if(!amount)return alert('金額を入力してください。'),false;
+ if(!pending&&date>today())return alert('未来の日付は「まだ予定」にしてください。'),false;
+ if(x?.rule&&pending)return alert('定期予定から登録した実績は予定に変更できません。'),false;
+ const a={...x,id:key,name:n,account,amount,date,pending};
+ applyHistorical('flow:'+key,[account],date,!pending&&!!f.get('backApply'));
+ if(x)Object.assign(x,a);else db.cashflows.push(a)
+ })
+}
+function deleteFlow(id){
+ if(!confirm('この入出金を削除しますか？ 定期予定に紐づく場合は未確認の予定に戻ります。'))return;
+ db.cashflows=db.cashflows.filter(x=>x.id!==id);applyHistorical('flow:'+id,[],'',false);save();dlg.close();render();
+}
+function editRule(id){
+ if(!db.accounts.length)return alert('先に口座を登録してください。');const r=db.rules.find(x=>x.id===id);
+ modal(`<h2>給与・固定費の予定</h2><label>名称</label><input name="name" maxlength="100" required value="${esc(r?.name||'')}">
+ <label>種別</label><select name="kind"><option value="in" ${r?.amount>0?'selected':''}>給与・入金</option><option value="out" ${r?.amount<0?'selected':''}>固定費・出金</option></select>
+ <label>金額（円）</label>${amt('amount',r?Math.abs(r.amount):null,1)}
+ <label>入出金口座／カード</label><select name="pay" required>${payOptions(r?.pay||(r?.account?'a'+r.account:''))}</select>
+ <label>最初の入出金日</label><input name="start" type="date" required value="${r?.start||today()}">
+ <label class="row">毎月繰り返す<input name="repeat" type="checkbox" ${r?.repeat!==false?'checked':''}></label>
+ <label>繰り返す日</label><select name="day">${dayOptions(r?.day??Number(today().slice(-2)))}</select>
+ <label>入出金日が休業日の場合</label><select name="holidayShift">${shiftOptions(r?.holidayShift??'none')}</select>
+ <p class="muted">${holidayHint} 月ごとに指定した日付は補正しません。</p>
+ ${r?`<button type="button" class="danger add" onclick="archiveRule('${r.id}')">今後の予定を停止</button>`:''}`,f=>{
+ const n=cleanName(f),p=f.get('pay'),sign=f.get('kind')==='in'?1:-1;
+ if(!checkName(n))return false;if(!p||p.startsWith('c')&&sign>0)return alert('入金は口座を選んでください。'),false;
+ const v={id:r?.id||uid(),name:n,pay:p,account:p.startsWith('a')?p.slice(1):'',amount:sign*(+f.get('amount')),start:f.get('start'),day:+f.get('day'),repeat:!!f.get('repeat'),holidayShift:f.get('holidayShift')||'none'};
+ if(r)Object.assign(r,v);else db.rules.push(v);
+ });
+}
+function archiveRule(id){
+ if(!confirm('今後の予定を停止しますか？ 登録済みの実績は残ります。'))return;
+ const r=db.rules.find(x=>x.id===id);r.archived=true;save();dlg.close();render();
+}
+function editOccurrence(id,m){
+ const r=db.rules.find(x=>x.id===id),o=fin().occ.find(x=>x.rule===id&&x.month===m);
+ if(!r||!o)return;const kard=o.pay?.startsWith('c'),entry=uid();
+ modal(`<h2>${esc(r.name)} ${esc(m)}</h2><label>金額（円）</label>${amt('amount',Math.abs(o.amount),1)}<label>日付</label><input name="date" required type="date" value="${o.date}" onchange="this.form.elements.backApply&&(this.form.elements.backApply.checked=this.value==='${today()}')">
+ <label>処理</label><select name="action"><option value="plan">この月だけ予定を変更</option><option value="actual">実際の入出金・利用を登録</option><option value="skip">この月の予定を外す</option></select>
+ ${kard?`<label>カード利用のカテゴリ（実績登録時）</label><select name="cat">${opts(activeCats(),activeCats()[0]?.id)}</select>`:historicalChoice('flow:'+entry,o.date===today())}
+ <p class="muted">同じ支出を履歴に登録済みの場合は、既存の明細と紐づけるか、この月の予定を外してください。</p>
+ ${kard?`<label>登録済みの支出に紐づける（任意）</label><select name="match"><option value="">選ばない</option>${db.items.filter(x=>x.pay===o.pay&&!x.rule&&!x.fund&&x.date.slice(0,7)===m).map(x=>`<option value="${x.id}">${esc(x.date)} ${esc(x.note||name(x.cat))} ${yen(x.amount)}</option>`).join('')}</select>`:`<label>登録済みの入出金に紐づける（任意）</label><select name="match"><option value="">選ばない</option>${db.cashflows.filter(x=>x.account===o.account&&!x.pending&&!x.rule&&!x.to&&Math.sign(x.amount)===Math.sign(o.amount)&&x.date.slice(0,7)===m).map(x=>`<option value="${x.id}">${esc(x.date)} ${esc(x.name)} ${yen(x.amount)}</option>`).join('')}</select>`}`,f=>{
+ const mode=f.get('action'),date=f.get('date'),amount=Math.sign(r.amount)*(+f.get('amount')),k=id+'_'+m;
+ const match=f.get('match');if(match){const x=kard?db.items.find(x=>x.id===match&&x.pay===o.pay&&!x.rule):db.cashflows.find(x=>x.id===match&&x.account===o.account&&!x.pending&&!x.rule&&!x.to&&Math.sign(x.amount)===Math.sign(r.amount));if(!x)return false;Object.assign(x,kard?{rule:id,ruleMonth:m}:{rule:id,month:m});return;}
+ if(mode==='skip'){db.ruleMods[k]={skip:true};return;}
+ if(mode==='plan'){db.ruleMods[k]={date,amount};return;}
+ if(date>today())return alert('実績日は今日以前にしてください。'),false;
+ if(kard){
+  const cat=f.get('cat');if(!cat)return alert('支出カテゴリを選んでください。'),false;
+  if(db.items.some(x=>x.pay===o.pay&&x.date===date&&x.amount===-amount))return alert('同じ日・金額の利用があります。「登録済みの支出に紐づける」を選んでください。'),false;
+  db.items.push({id:entry,rule:id,ruleMonth:m,cat,note:r.name,date,amount:-amount,pay:o.pay,fund:''});
+ }else{
+  if(db.cashflows.some(x=>!x.pending&&x.account===r.account&&x.date===date&&x.amount===amount))return alert('同じ日・金額の実績があります。「登録済みの入出金に紐づける」を選んでください。'),false;
+  db.cashflows.push({id:entry,rule:id,month:m,name:r.name,date,amount,account:r.account});
+  applyHistorical('flow:'+entry,[r.account],date,!!f.get('backApply'));
+ }
+ });
+}
+function validFinance(d){
+ if(![undefined,6].includes(d.financeVersion))return false;
+ const id=x=>typeof x==='string'&&/^[a-z0-9]+$/i.test(x),str=x=>typeof x==='string'&&x.trim().length>0;
+ const mo=x=>typeof x==='string'&&/^20\d\d-(0[1-9]|1[0-2])$/.test(x);
+ const day=x=>Number.isInteger(x)&&1<=x&&x<=31;
+ const date=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\d$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x).toISOString().startsWith(x);
+ const yen=x=>Number.isSafeInteger(x)&&Math.abs(x)<=999999999999;
+ const key=x=>typeof x==='string'&&/^[a-z0-9_:-]+$/i.test(x);
+ const dict=x=>x!=null&&typeof x==='object'&&!Array.isArray(x);
+ const shiftOk=x=>x==null||['prev','next','none'].includes(x);
+ const validMark=m=>m&&date(m.date)&&yen(m.amount)&&Array.isArray(m.apply)&&m.apply.every(key);
+ for(const k of ['accounts','cards','cashflows','rules'])if(d[k]!=null&&(!Array.isArray(d[k])||new Set(d[k].map(x=>x?.id)).size!==d[k].length||!d[k].every(x=>x&&id(x.id)&&str(x.name))))return false;
+ const ac=d.accounts||[],cs=d.cards||[],rs=d.rules||[],fs=d.cashflows||[],hasA=x=>ac.some(a=>a.id===x),hasC=x=>cs.some(c=>c.id===x);
+ return ac.every(x=>d.financeVersion===6?validMark(x.mark)&&(!x.snapshots||Array.isArray(x.snapshots)&&x.snapshots.every(validMark)):date(x.start)&&yen(x.initial))&&
+ cs.every(x=>shiftOk(x.holidayShift)&&hasA(x.account)&&!ac.find(a=>a.id===x.account)?.wallet&&day(x.close)&&day(x.day)&&[0,1,2,3].includes(x.lag))&&
+ fs.every(x=>hasA(x.account)&&(!x.to||hasA(x.to)&&x.to!==x.account)&&yen(x.amount)&&date(x.date)&&(!x.rule||id(x.rule)&&mo(x.month)))&&
+ rs.every(x=>shiftOk(x.holidayShift)&&date(x.start)&&day(x.day)&&yen(x.amount)&&(x.pay?.startsWith('c')?hasC(x.pay.slice(1)):hasA(x.account)))&&
+ (d.bills==null||dict(d.bills)&&Object.entries(d.bills).every(([k,x])=>key(k)&&x&&hasC(x.card)&&date(x.date)&&(!x.period||mo(x.period))&&(x.amount==null||yen(x.amount)&&x.amount>=0)&&(!x.paid||date(x.actual||x.date))))&&
+ (d.ruleMods==null||dict(d.ruleMods)&&Object.entries(d.ruleMods).every(([k,x])=>key(k)&&x&&(x.skip===true||date(x.date)&&yen(x.amount))))&&
+ d.items.every(x=>(!x.pay||x.pay==='wallet'||typeof x.pay==='string'&&(x.pay[0]==='a'?hasA(x.pay.slice(1)):x.pay[0]==='c'&&hasC(x.pay.slice(1))))&&(!x.cardPeriod||mo(x.cardPeriod))&&(!x.rule||id(x.rule)&&mo(x.ruleMonth)));
+}
+
+const $=id=>document.getElementById(id),dlg=$('dlg'),form=$('form'),key='simple-kakeibo-v1';const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);const yen=n=>Number(n).toLocaleString('ja-JP')+'円';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let moneyOpen=false;let db={cats:['食費','美容室','日用品','交通費','交際費','その他'].map(name=>({id:uid(),name})),budgets:{},items:[]},page='home',filter='';function validBase(d){return d&&Array.isArray(d.cats)&&d.cats.length>0&&new Set(d.cats.map(c=>c.id)).size===d.cats.length&&d.cats.every(c=>typeof c.id==='string'&&/^[a-z0-9]+$/.test(c.id)&&typeof c.name==='string'&&c.name.trim())&&d.budgets&&typeof d.budgets==='object'&&!Array.isArray(d.budgets)&&Object.entries(d.budgets).every(([m,b])=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m)&&b&&typeof b==='object'&&Object.entries(b).every(([id,n])=>d.cats.some(c=>c.id===id)&&Number.isSafeInteger(n)&&n>=0))&&Array.isArray(d.items)&&new Set(d.items.map(x=>x.id)).size===d.items.length&&d.items.every(x=>typeof x.id==='string'&&/^[a-z0-9]+$/.test(x.id)&&d.cats.some(c=>c.id===x.cat)&&Number.isSafeInteger(x.amount)&&x.amount>0&&typeof x.note==='string'&&/^\d{4}-(0[1-9]|1[0-2])-([012]\d|3[01])$/.test(x.date)&&!isNaN(Date.parse(x.date)))}function valid(d){return validBase(d)&&validFinance(d)&&(!d.funds||Array.isArray(d.funds)&&new Set(d.funds.map(f=>f.id)).size===d.funds.length&&d.funds.every(f=>/^[a-z0-9]+$/.test(f.id)&&typeof f.name==='string'&&Number.isSafeInteger(f.amount)&&f.amount>=0&&Number.isInteger(f.day)&&f.day>=1&&f.day<=31&&typeof f.auto==='boolean'&&/^\d{4}-\d{2}$/.test(f.next)))&&(!d.deposits||Array.isArray(d.deposits)&&d.deposits.every(t=>typeof t.id==='string'&&typeof t.fund==='string'&&Number.isSafeInteger(t.amount)&&t.amount>=0&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)))&&d.items.every(x=>!x.fund||d.funds?.some(f=>f.id===x.fund))&&d.cats.every(c=>!c.fund||d.funds?.some(f=>f.id===c.fund))&&(!d.deposits||d.deposits.every(t=>d.funds?.some(f=>f.id===t.fund)));}function migrate(){Fin.migrate(db,today())}try{let raw=localStorage.getItem(key);if(raw){let d=JSON.parse(raw);if(!valid(d))throw Error();db=d}}catch(e){$('warning').textContent='保存データを読み込めません。バックアップから復元してください。';}const needsUpgrade=!!(db.accounts||db.items.length)&&db.financeVersion!==6;migrate();if(needsUpgrade&&!$('warning').textContent)save();function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch(e){alert('端末への保存に失敗しました。バックアップを保存してください。');return false}}$('month').value=today().slice(0,7);const month=()=>$('month').value;function budget(m,id){if(db.cats.some(c=>c.id===id&&c.archived&&m>=c.archived))return 0;let keys=Object.keys(db.budgets).filter(k=>k<=m&&Object.hasOwn(db.budgets[k],id)).sort();return keys.length?db.budgets[keys.at(-1)][id]:0}function items(m){return db.items.filter(x=>x.date.slice(0,7)===m)}function spent(m,id){return items(m).filter(x=>!x.fund&&(!id||x.cat===id)).reduce((a,x)=>a+x.amount,0)}function total(m){return db.cats.filter(c=>!c.archived||m<c.archived).reduce((a,c)=>a+budget(m,c.id),0)}function name(id){return db.cats.find(c=>c.id===id)?.name||'その他'}function pct(s,b){return b?Math.round(s/b*100)+'%':s?'予算未設定':'—'}function bar(s,b){return `<div class="bar"><i class="${s>b?'over':''}" style="width:${b?Math.min(100,s/b*100):s?100:0}%"></i></div>`}function activeCats(){return db.cats.filter(c=>!c.archived)}function activeFunds(){return db.funds.filter(f=>!f.archived)}function visibleCats(m){return db.cats.filter(c=>!c.archived||m<c.archived||items(m).some(x=>x.cat===c.id))}function navIcon(p){let paths={home:'<path d="M3 10 12 3l9 7v11h-6v-7H9v7H3z"/>',history:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',analysis:'<path d="M4 20V4M4 20h17M9 16v-5m5 5V7m5 9v-7"/>',funds:'<rect x="3" y="6" width="18" height="15" rx="3"/><path d="M3 10h18M9 3h6m-5 12h4"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>'};return `<svg viewBox="0 0 24 24" aria-hidden="true">${(paths[p]||'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M15 15h3"/>')}</svg>`}function go(p){page=p;filter='';render()}function render(){autoDeposit();let m=month(),b=total(m),s=spent(m);$('nav').innerHTML=[['home','ホーム'],['history','履歴'],['analysis','分析'],['funds','積立'],['money','資金'],['settings','設定']].map(([p,t])=>`<button class="${page===p?'active':''}" onclick="go('${p}')">${navIcon(p)}${t}</button>`).join('');let v='';if(page==='home'){v=moneyHome()+`<div class="card hero"><small>今月の予算残額</small><div class="big">${yen(b-s)}</div><div class="row"><span>予算 ${yen(b)}</span><span>支出 ${yen(s)}</span></div>${bar(s,b)}<small>消化率 ${pct(s,b)}</small></div><button class="primary add" onclick="editItem()">＋ 支出を登録</button><h2>カテゴリ別予算</h2>`+visibleCats(m).map(c=>{let a=budget(m,c.id),z=spent(m,c.id);return `<div class="card"><div class="row"><strong>${esc(c.name)}</strong><button onclick="editBudget('${c.id}')">予算変更</button></div>${bar(z,a)}<div class="row muted"><span>予算 ${yen(a)}</span><span>支出 ${yen(z)}</span></div><div class="row" style="margin-top:10px"><strong class="${z>a?'bad':''}">残り ${yen(a-z)}</strong><button onclick="showCat('${c.id}')">明細 ›</button></div></div>`}).join('')}if(page==='history'){let list=items(m).filter(x=>!filter||x.cat===filter).sort((a,b)=>b.date.localeCompare(a.date));v=`<button class="primary add" onclick="editItem()">＋ 支出を登録</button><select onchange="filter=this.value;render()"><option value="">すべてのカテゴリ</option>${db.cats.map(c=>`<option value="${c.id}" ${filter===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select><div class="card"><div class="row"><strong>支出合計</strong><strong>${yen(list.reduce((a,x)=>a+x.amount,0))}</strong></div>${list.map(x=>`<div class="line row"><div><div class="muted">${esc(x.date)} ・ ${esc(name(x.cat))}${x.fund?' ・ 積立：'+esc(fundName(x.fund)):''}</div>${esc(x.note||name(x.cat))}</div><button onclick="editItem('${x.id}')">${yen(x.amount)} ›</button></div>`).join('')||'<div class="empty">支出はまだありません</div>'}</div>`}if(page==='analysis'){let y=m.slice(0,4),prev=new Date(+y,+m.slice(5)-2,1),pm=prev.getFullYear()+'-'+String(prev.getMonth()+1).padStart(2,'0'),months=Array.from({length:12},(_,i)=>y+'-'+String(i+1).padStart(2,'0')),ab=months.reduce((a,k)=>a+total(k),0),as=months.reduce((a,k)=>a+spent(k),0);v=`<div class="card"><h2>月間予実（通常予算）</h2><div class="row"><span>全支出（積立支出含む）</span><strong>${yen(items(m).reduce((a,x)=>a+x.amount,0))}</strong></div><div class="row"><span>積立からの支出</span><strong>${yen(items(m).filter(x=>x.fund).reduce((a,x)=>a+x.amount,0))}</strong></div><div class="row"><span>予算消化率</span><strong>${pct(s,b)}</strong></div><div class="row"><span>前月支出との差</span><strong>${yen(s-spent(pm))}</strong></div><table><tr><th>カテゴリ</th><th>予算</th><th>実績</th><th>残額</th></tr>${db.cats.map(c=>`<tr><td>${esc(c.name)}</td><td>${budget(m,c.id).toLocaleString()}</td><td>${spent(m,c.id).toLocaleString()}</td><td>${(budget(m,c.id)-spent(m,c.id)).toLocaleString()}</td></tr>`).join('')}</table></div><div class="card"><h2>${y}年の予実（通常予算）</h2><div class="row"><span>年間全支出</span><strong>${yen(db.items.filter(x=>x.date.startsWith(y+'-')).reduce((a,x)=>a+x.amount,0))}</strong></div><p class="muted">将来月の予算は直近の設定を引き継いだ見込みです。</p><div class="row"><span>年間予算</span><strong>${yen(ab)}</strong></div><div class="row"><span>年間支出</span><strong>${yen(as)}</strong></div><div class="row"><span>年間残額</span><strong>${yen(ab-as)}</strong></div><table><tr><th>月</th><th>予算</th><th>実績</th><th>残額</th></tr>${months.map((k,i)=>`<tr><td>${i+1}月</td><td>${total(k).toLocaleString()}</td><td>${spent(k).toLocaleString()}</td><td>${(total(k)-spent(k)).toLocaleString()}</td></tr>`).join('')}</table></div>`}if(page==='funds'){v=fundView()}if(page==='money'){v=moneyView()}if(page==='settings'){v=`<div class="card"><h2>カテゴリ</h2>${activeCats().map((c,i)=>`<div class="line row"><span>${esc(c.name)}</span><div><button onclick="move('${c.id}',-1)" ${i===0?'disabled':''}>↑</button> <button onclick="editCat('${c.id}')">編集</button></div></div>`).join('')}<button class="add" onclick="editCat()">＋ カテゴリ追加</button></div><div class="card"><h2>データ管理</h2><button class="add" onclick="backup()">バックアップを保存</button><button class="add" onclick="$('restore').click()">バックアップから復元</button><p class="muted">データはこのブラウザに保存されます。ファイルの差し替えや端末変更前には必ずバックアップしてください。</p></div>`}$('view').innerHTML=v}function showCat(id){page='history';filter=id;render()}function modal(html,fn){$('fields').innerHTML=html;form.onsubmit=e=>{e.preventDefault();const before=structuredClone(db);if(fn(new FormData(form))===false)return;if(!save()){db=before;return}dlg.close();render()};dlg.showModal()}function editItem(id){
+ if(!id&&!activeCats().length)return alert('カテゴリを追加してください。');
+ const x=db.items.find(x=>x.id===id),d=x?.date||(month()===today().slice(0,7)?today():month()+'-01'),key=id||uid();
+ const mode=x?.fund?'fund':x?.pay?.startsWith('c')?'card':'cash',legacy=x?.pay?.startsWith('a'),wallet=db.accounts.some(a=>a.id==='cashwallet'&&a.wallet);
+ const fundChoices=db.funds.filter(f=>!f.archived||f.id===x?.fund);
+ modal(`<h2>${x?'支出を編集':'支出を登録'}</h2>
+ <label>金額（円）</label>${amt('amount',x?.amount,1)}
+ <label>カテゴリ</label><select name="cat" required onchange="if(this.form.elements.payMode.value==='fund'&&!this.form.elements.fund.value)this.form.elements.fund.value=categoryFund(this.value)">${opts(db.cats.filter(c=>!c.archived||c.id===x?.cat),x?.cat||filter)}</select>
+ <label>支払方法</label><select name="payMode" onchange="switchPayMode(this)">${[['cash','現金'],['fund','積立'],['card','カード']].map(([id,l])=>`<option value="${id}" ${id===mode?'selected':''}>${l}</option>`).join('')}</select>
+ <div id="itemFund" ${mode==='fund'?'':'hidden'}><label>積立先</label><select name="fund"><option value="">選ぶ</option>${opts(fundChoices,x?.fund)}</select>${!fundChoices.length?'<p class="muted">先に「積立」で積立先を登録してください。</p>':''}</div>
+ <div id="itemCard" ${mode==='card'?'':'hidden'}><label>利用カード</label><select name="card"><option value="">選ぶ</option>${opts(db.cards,x?.pay?.startsWith('c')?x.pay.slice(1):'')}</select>
+ <label>請求期間を上書き（空欄なら自動）</label><input name="period" type="month" value="${x?.cardPeriod||''}">${!db.cards.length?'<p class="muted">先に「資金」でカードを登録してください。</p>':''}</div>
+ <label>内容（任意）</label><input name="note" maxlength="200" value="${esc(x?.note||'')}" placeholder="例：コンビニ">
+ <label>日付</label><input name="date" type="date" required value="${d}" ${x?'':`onchange="this.form.elements.backApply&&(this.form.elements.backApply.checked=this.value===this.defaultValue&&${d===today()})"`}>
+ ${legacy?`<details><summary>旧版の支払い記録</summary><p class="muted">${esc(accountName(x.pay.slice(1)))}の支出として登録済み。現金のまま保存すると、その口座との紐づけを保持します。</p><label class="row">口座の紐づけを外す<input type="checkbox" name="unlinkBank"></label></details>`:''}
+ <div id="itemBack" ${legacy||mode==='cash'&&wallet?'':'hidden'}>${historicalChoice('item:'+key,!x&&d===today())}</div>
+ ${x?`<button type="button" class="danger add" onclick="removeItem('${id}')">この支出を削除</button>`:''}`,f=>{
+ const mode=f.get('payMode'),fund=f.get('fund'),card=f.get('card'),unlink=!!f.get('unlinkBank');
+ const a={...x,id:key,amount:+f.get('amount'),cat:f.get('cat'),note:f.get('note'),date:f.get('date')};
+ if(mode==='fund'&&!fundChoices.some(x=>x.id===fund))return alert('積立先を選んでください。'),false;
+ if(mode==='card'&&!db.cards.some(x=>x.id===card))return alert('利用カードを選んでください。'),false;
+ a.pay=mode==='card'?'c'+card:
+  (legacy&&!unlink&&(mode==='cash'||mode==='fund'&&x.fund===fund))?x.pay:
+  mode==='cash'?(x&&x.pay===''?'':'wallet'):'';
+ a.fund=mode==='fund'?fund:'';
+ // An archived legacy entry can be both card-paid and deducted from a virtual fund.
+ if(x?.fund&&x.pay?.startsWith('c')&&mode==='fund'&&x.fund===fund)a.pay=x.pay;
+ a.cardPeriod=a.pay.startsWith('c')?(f.get('period')||x?.cardPeriod||''):'';
+ if(mode==='card'&&!f.get('period'))a.cardPeriod='';
+ if(a.fund&&balance(a.fund)+(x?.fund===a.fund?x.amount:0)<a.amount&&!confirm('積立残高を超えます。登録しますか？'))return false;
+ if(x?.rule&&a.pay!==x.pay){if(!confirm('支払方法が変わるため、元の固定費予定との紐づけを外しますか？'))return false;delete a.rule;delete a.ruleMonth;}
+ const account=a.pay.startsWith('a')?a.pay.slice(1):a.pay==='wallet'&&wallet?'cashwallet':null;
+ applyHistorical('item:'+key,account?[account]:[],a.date,!!f.get('backApply'));
+ if(x)Object.assign(x,a);else db.items.push(a);
+ $('month').value=a.date.slice(0,7)
+ });
+}
+function categoryFund(id){const wanted=db.cats.find(c=>c.id===id)?.fund;return activeFunds().some(x=>x.id===wanted)?wanted:''}
+function switchPayMode(select){
+ const v=select.value;
+ $('itemCard').hidden=v!=='card';$('itemFund').hidden=v!=='fund';
+ const legacy=!!select.form.elements.unlinkBank;
+ $('itemBack').hidden=v!=='cash'?!(v==='fund'&&legacy):!(legacy||db.accounts.some(x=>x.id==='cashwallet'&&x.wallet));
+ if(v==='fund'&&!select.form.elements.fund.value)select.form.elements.fund.value=categoryFund(select.form.elements.cat.value);
+}
+function removeItem(id){if(confirm('この支出を削除しますか？')){db.items=db.items.filter(x=>x.id!==id);applyHistorical('item:'+id,[],'',false);save();dlg.close();render()}}function editBudget(id){modal(`<h2>${esc(name(id))}の予算</h2><p class="muted">${month()}以降に適用（後の月に個別設定がある場合はその設定を優先）</p><label>月間予算（円）</label><input name="amount" type="number" inputmode="numeric" min="0" max="999999999" step="1" required value="${budget(month(),id)}">`,f=>{(db.budgets[month()]??={})[id]=Number(f.get('amount'))})}function editCat(id){let c=db.cats.find(c=>c.id===id);modal(`<h2>カテゴリ${c?'編集':'追加'}</h2><label>名前</label><input name="name" required maxlength="40" value="${esc(c?.name||'')}"><label class="row">積立先からの引き出し <input style="width:auto" type="checkbox" name="useFund" ${c?.fund?'checked':''} ${activeFunds().length?'':'disabled'} onchange="$('fundChoice').hidden=!this.checked"></label>${!activeFunds().length?'<p class="muted">積立先を作成すると設定できます。</p>':''}<div id="fundChoice" ${c?.fund?'':'hidden'}>${activeFunds().length>1?`<label>積立先</label><select name="fund">${activeFunds().map(f=>`<option value="${f.id}" ${c?.fund===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select>`:''}</div>${c?`<button type="button" class="danger add" onclick="deleteCat('${id}')">カテゴリを削除</button>`:''}`,f=>{let n=f.get('name').trim();if(!n)return;let fund=f.get('useFund')?(f.get('fund')||activeFunds()[0]?.id||''):'';if(c)Object.assign(c,{name:n,fund});else db.cats.push({id:uid(),name:n,fund})})}function move(id,delta){let a=activeCats(),k=a.findIndex(c=>c.id===id),target=a[k+delta];if(!target)return;let i=db.cats.findIndex(c=>c.id===id),j=db.cats.indexOf(target);[db.cats[i],db.cats[j]]=[db.cats[j],db.cats[i]];save();render()}function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='家計簿_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}$('restore').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let d=JSON.parse(await f.text());if(!valid(d))throw Error();if(confirm('現在のデータをバックアップの内容で置き換えますか？')){const previous=db;db=d;migrate();if(!save()){db=previous;return}render()}}catch(e){alert('有効な家計簿バックアップではありません。')}finally{$('restore').value=''}};function fundName(id){return db.funds.find(f=>f.id===id)?.name||'積立'}
 function balance(id){return db.deposits.filter(t=>t.fund===id).reduce((a,t)=>a+t.amount,0)-db.items.filter(x=>x.fund===id).reduce((a,x)=>a+x.amount,0)}
 function nextMonth(m){let d=new Date(+m.slice(0,4),+m.slice(5),1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
 function dueDate(m,day){let last=new Date(+m.slice(0,4),+m.slice(5),0).getDate();return m+'-'+String(Math.min(day,last)).padStart(2,'0')}
@@ -13,5 +417,6 @@ function editDeposit(fund,id){let t=db.deposits.find(t=>t.id===id);modal(`<h2>${
 function removeDeposit(id){if(confirm('この積立を取り消しますか？')){db.deposits=db.deposits.filter(t=>t.id!==id);save();dlg.close();render()}}
 function deleteCat(id){let c=db.cats.find(c=>c.id===id);if(!c||c.archived)return;if(activeCats().length<=1){alert('カテゴリは1件以上残してください。');return}let used=db.items.some(x=>x.cat===id)||Object.values(db.budgets).some(b=>Object.hasOwn(b,id));if(!confirm(used?'カテゴリを削除しますか？ 過去の履歴は残し、翌月以降の予算と新規登録の対象から外します。':'カテゴリを削除しますか？'))return;if(used){c.archived=nextMonth(today().slice(0,7));c.fund=''}else db.cats=db.cats.filter(c=>c.id!==id);save();dlg.close();render()}
 function deleteFund(id){let f=db.funds.find(f=>f.id===id);if(!f||f.archived)return;let used=db.items.some(x=>x.fund===id)||db.deposits.some(t=>t.fund===id);if(!confirm('積立先を削除しますか？ 残高 '+yen(balance(id))+' は通常予算へ移しません。関連カテゴリは通常予算に戻ります。'+(used?' 過去の履歴は残します。':'')))return;for(let c of db.cats)if(c.fund===id)c.fund='';if(used){f.archived=true;f.auto=false}else db.funds=db.funds.filter(f=>f.id!==id);save();dlg.close();render()}
-$('month').onchange=()=>{if(!month())$('month').value=today().slice(0,7);render()};render();
+$('month').onchange=()=>{if(!month())$('month').value=today().slice(0,7);render()};
+render();
 </script><script>if ("serviceWorker" in navigator && location.protocol !== "file:") { navigator.serviceWorker.register("./sw.js").catch(console.warn); }</script></html>
